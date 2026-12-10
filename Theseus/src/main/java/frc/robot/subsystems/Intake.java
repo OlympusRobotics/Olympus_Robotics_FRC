@@ -49,15 +49,15 @@ public class Intake extends SubsystemBase {
   public void jerkIntake() { //this lifted and lowered the intake in hopes of getting fuel into the indexer until the shafts that lifted the intake rounded out in which case we stopped using this
     m_inkMot.set(-1);
     m_inkMotFollower.set(1);
-    intFWMot.set(.4);
+    intFWMot.set(1);
     vibratorMot.set(.35);
-    intFWMotFollower.set(-.4);
+    intFWMotFollower.set(-1);
 
   }
   public void spinflywheel() { //this command was before configurations were properly applied to the motors, did the same thing as startIntake
-    intFWMot.set(.4);
+    intFWMot.set(1);
     vibratorMot.set(.35);
-    intFWMotFollower.set(-.4);
+    intFWMotFollower.set(-1);
 
 
   }
@@ -74,9 +74,9 @@ public class Intake extends SubsystemBase {
     m_inkMotFollower.set(0);
   }
   public void outakeIntake() { //I have just noticed that code was never pushed after second competition but this command was brought back to full power and worked beautifully
-    intFWMot.set(-.4);
+    intFWMot.set(-1);
     vibratorMot.set(.35);
-    intFWMotFollower.set(.4);
+    intFWMotFollower.set(1);
   }
   public void zeroPosition() {
     m_inkMot.setPosition(0);

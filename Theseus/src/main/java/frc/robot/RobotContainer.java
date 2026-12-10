@@ -37,7 +37,7 @@ import frc.robot.subsystems.Shooting;
 // NOTE: Changes to controller bindings, subsystem wiring, or auto commands here
 // must also be reflected in Theseus/README.md (Controller Bindings, Autonomous sections).
 public class RobotContainer {
-    public double MaxSpeed = 1.0 * TunerConstants.kSpeedAt12Volts.in(MetersPerSecond); // kSpeedAt12Volts desired top speed
+    public double MaxSpeed = TunerConstants.kSpeedAt12Volts.in(MetersPerSecond); // kSpeedAt12Volts desired top speed
     public double MaxAngularRate = RotationsPerSecond.of(2).in(RadiansPerSecond); // 1 rotation per second max angular velocity
     /* private final SlewRateLimiter xLimiter = new SlewRateLimiter(8);  
     private final SlewRateLimiter yLimiter = new SlewRateLimiter(8); 
@@ -55,7 +55,7 @@ public class RobotContainer {
     //private final CommandXboxController whimseystick = new CommandXboxController(1);
 
     //initalize the subsystems
-    private final Telemetry logger = new Telemetry(MaxSpeed);
+    //private final Telemetry logger = new Telemetry();
     public final Drivetrain drivetrain = TunerConstants.createDrivetrain();
     //public final CameraUsing visioningit = new CameraUsing(drivetrain);
     public final Shooting turret = new Shooting(drivetrain);
@@ -167,10 +167,10 @@ public class RobotContainer {
         //Initalize Operator Stuff
         NamedCommands.registerCommand("Rev", autoRev.withTimeout(3)); //all of these are autonomous commands, runs until the timeout 
         NamedCommands.registerCommand("shoot", autoshoot.withTimeout(5));
-        NamedCommands.registerCommand("intake", autoIntake.withTimeout(7));
+        NamedCommands.registerCommand("intake", autoIntake.withTimeout(4));
         NamedCommands.registerCommand("lowerintake", lowerintake.withTimeout(1));
         NamedCommands.registerCommand("Jerk", jerkIntake.withTimeout(.35));
-        NamedCommands.registerCommand("limelight aim", autolimelight.withTimeout(5));
+        NamedCommands.registerCommand("limelight aim", autolimelight.withTimeout(20));
         SmartDashboard.putData("Field", field);
 
         //Select Auto
@@ -185,6 +185,7 @@ public class RobotContainer {
         SmartDashboard.putData("Shoot then Depot", autoChooser);
         SmartDashboard.putData("Block Left", autoChooser);
         SmartDashboard.putData("Block Right", autoChooser);
+        SmartDashboard.putData("Grab mid", autoChooser);
         // Override "Zero Turret" to also zero the intake position
         SmartDashboard.putData("Zero Turret", new InstantCommand(() -> {
             turret.zeroTurret/*  */();
@@ -275,7 +276,7 @@ public class RobotContainer {
 
         // Reset the field-centric heading on left bumper press.
 
-        drivetrain.registerTelemetry(logger::telemeterize);
+        //drivetrain.registerTelemetry(logger::telemeterize);
     }
     public Command getAutonomousCommand() { //sets the selected auto to whatever is selected on Pathplanner/Elastic
         // Load the path you want to follow using its name in the GUI
